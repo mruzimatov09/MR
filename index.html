@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>MRuzimatov | Digital Lab</title>
+    <title>MRuzimatov</title>
     <style>
         :root {
             color-scheme: dark;
@@ -11,7 +11,7 @@
             --card: rgba(20, 44, 34, 0.55);
             --tx: #f2f7f4;
             --mut: #93a9a0;
-            --ln: rgba(140, 255, 205, 0.16);
+            --ln: rgba(140, 255, 205, 0.18);
             --ac: #2ee6a0;
             --acbg: rgba(46, 230, 160, 0.18);
             --cream: #ead9b5;
@@ -31,18 +31,27 @@
                 var(--bg);
         }
         header {
-            position: sticky; top: 0; z-index: 20; padding: 12px 16px;
-            background: rgba(3, 10, 7, 0.78); backdrop-filter: blur(24px) saturate(1.6);
+            position: sticky; top: 0; z-index: 20; padding: 12px 18px;
+            background: rgba(3, 10, 7, 0.82); backdrop-filter: blur(24px) saturate(1.6);
             border-bottom: 1px solid var(--ln); border-radius: 0 0 26px 26px;
             display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            width: 100%;
         }
-        .brand { font: 500 22px Georgia, "Times New Roman", serif; color: var(--tx); cursor: pointer; }
+        .header-inner {
+            width: 100%; max-width: 820px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        }
+        .brand {
+            font: 500 22px Georgia, "Times New Roman", serif; color: var(--tx);
+            cursor: pointer; letter-spacing: 0.3px;
+        }
         .brand span { color: var(--ac); }
         .circle-btn {
             width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--ln);
             background: var(--card); color: var(--ac); display: grid; place-items: center;
-            cursor: pointer; font-size: 20px; transition: 0.2s; flex: none;
+            cursor: pointer; font-size: 20px; transition: 0.2s; flex: none; margin-left: auto;
         }
+        .circle-btn.left { margin-left: 0; margin-right: 4px; }
         .circle-btn:active { background: var(--ac); color: #02150d; box-shadow: 0 0 22px rgba(46, 230, 160, 0.7); }
         .hidden { display: none !important; }
         .ov {
@@ -72,15 +81,17 @@
             text-align: left; cursor: pointer; margin-bottom: 4px;
         }
         .m-item:active, .m-item.on { background: var(--acbg); border-color: var(--ac); color: var(--ac); }
-        main { flex: 1; width: 100%; max-width: 820px; margin: 0 auto; padding: 16px 14px 40px; }
+        main { flex: 1; width: 100%; max-width: 820px; margin: 0 auto; padding: 18px 14px 40px; }
         #app-frame { width: 100%; border: none; border-radius: 24px; min-height: 82vh; background: transparent; }
+
+        /* Стили карточек и кнопок (включая обычные ссылки <a> и <button> внутри загружаемых страниц) */
         .lab-card {
-            padding: 20px; border-radius: 24px; border: 1px solid var(--ln);
-            background: linear-gradient(150deg, rgba(20, 48, 36, 0.7), rgba(6, 17, 12, 0.85));
+            padding: 22px; border-radius: 26px; border: 1px solid var(--ln);
+            background: linear-gradient(150deg, rgba(20, 48, 36, 0.72), rgba(6, 17, 12, 0.88));
             margin-bottom: 14px;
         }
         .lab-card h1 { font: 500 26px Georgia, serif; margin-bottom: 8px; }
-        .lab-card h2 { font: 500 20px Georgia, serif; color: var(--ac); margin: 18px 0 10px; }
+        .lab-card h2 { font: 500 20px Georgia, serif; color: var(--ac); margin: 20px 0 10px; }
         .lab-quote {
             border-left: 3px solid var(--ac); padding-left: 12px;
             color: var(--cream); font-weight: 500; margin: 10px 0 16px;
@@ -91,10 +102,17 @@
             padding: 12px 14px; border-radius: 18px; border: 1px solid var(--ln);
             background: rgba(6, 17, 12, 0.75); color: var(--tx);
         }
-        .lab-btn {
-            display: inline-block; padding: 11px 18px; border-radius: 999px;
-            background: linear-gradient(135deg, #45f0b0, #14a772); color: #02150d;
-            font-weight: 650; text-decoration: none; margin: 6px 8px 0 0;
+        /* Красивый вид для ВСЕХ ссылок и кнопок внутри контента */
+        #content a, #content button, .lab-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 12px 20px; border-radius: 999px; border: 1px solid rgba(69, 240, 176, 0.4);
+            background: linear-gradient(135deg, #45f0b0, #14a772); color: #02150d !important;
+            font-size: 15px; font-weight: 650; text-decoration: none !important;
+            margin: 8px 8px 4px 0; cursor: pointer; transition: 0.2s;
+            box-shadow: 0 4px 18px rgba(46, 230, 160, 0.22);
+        }
+        #content a:active, #content button:active, .lab-btn:active {
+            transform: scale(0.97); box-shadow: 0 0 24px rgba(46, 230, 160, 0.6);
         }
         .stopped-box { text-align: center; padding: 50px 20px; margin-top: 40px; }
     </style>
@@ -102,9 +120,11 @@
 <body>
 
 <header>
-    <button id="back-btn" class="circle-btn hidden" onclick="goHome()" aria-label="Назад">&#8592;</button>
-    <div id="header-title" class="brand" onclick="goHome()">MRuzimatov <span>Lab</span></div>
-    <button class="circle-btn" onclick="openMenu()" aria-label="Меню">&#9776;</button>
+    <div class="header-inner">
+        <button id="back-btn" class="circle-btn left hidden" onclick="goHome()" aria-label="Назад">&#8592;</button>
+        <div id="header-title" class="brand" onclick="goHome()">MRuzimatov</div>
+        <button class="circle-btn" onclick="openMenu()" aria-label="Меню">&#9776;</button>
+    </div>
 </header>
 
 <div id="menu-ov" class="ov hidden" onclick="if(event.target===this)closeMenu()">
@@ -116,7 +136,7 @@
 </div>
 
 <main id="content">
-    <div class="lab-card"><p>Синхронизация...</p></div>
+    <div class="lab-card"><p>Загрузка...</p></div>
 </main>
 <iframe id="app-frame" class="hidden"></iframe>
 
@@ -165,7 +185,7 @@
             document.getElementById('content').innerHTML =
                 '<div class="lab-card stopped-box">' +
                 '<h1>Сайт временно остановлен</h1>' +
-                '<p style="margin-top:10px;">Ведутся технические работы в MRuzimatov Digital Lab.</p>' +
+                '<p style="margin-top:10px;">Ведутся технические работы.</p>' +
                 '</div>';
             return;
         }
@@ -207,7 +227,7 @@
     async function goHome() {
         currentFile = 'home.html';
         document.getElementById('back-btn').classList.add('hidden');
-        document.getElementById('header-title').innerHTML = 'MRuzimatov <span>Lab</span>';
+        document.getElementById('header-title').textContent = 'MRuzimatov';
         await renderHtml('home.html');
     }
 
@@ -237,7 +257,7 @@
         } catch (e) {
             frame.classList.add('hidden');
             content.classList.remove('hidden');
-            content.innerHTML = '<div class="lab-card"><h1>Страница загружается</h1><p>Загрузите файл через приложение MR Lab Control.</p></div>';
+            content.innerHTML = '<div class="lab-card"><h1>Страница загружается</h1><p>Загрузите файл через приложение MR Control.</p></div>';
         }
     }
 

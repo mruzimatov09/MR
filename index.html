@@ -72,7 +72,8 @@
             text-align: left; cursor: pointer; margin-bottom: 4px;
         }
         .m-item:active, .m-item.on { background: var(--acbg); border-color: var(--ac); color: var(--ac); }
-        main { flex: 1; width: 100%; max-width: 820px; margin: 0 auto; padding: 16px 14px 40px; }#app-frame { width: 100%; border: none; border-radius: 24px; min-height: 82vh; background: transparent; }
+        main { flex: 1; width: 100%; max-width: 820px; margin: 0 auto; padding: 16px 14px 40px; }
+        #app-frame { width: 100%; border: none; border-radius: 24px; min-height: 82vh; background: transparent; }
         .lab-card {
             padding: 20px; border-radius: 24px; border: 1px solid var(--ln);
             background: linear-gradient(150deg, rgba(20, 48, 36, 0.7), rgba(6, 17, 12, 0.85));
@@ -101,14 +102,14 @@
 <body>
 
 <header>
-    <button id="back-btn" class="circle-btn hidden" onclick="goHome()" aria-label="Назад">←</button>
+    <button id="back-btn" class="circle-btn hidden" onclick="goHome()" aria-label="Назад">&#8592;</button>
     <div id="header-title" class="brand" onclick="goHome()">MRuzimatov <span>Lab</span></div>
-    <button class="circle-btn" onclick="openMenu()" aria-label="Меню">☰</button>
+    <button class="circle-btn" onclick="openMenu()" aria-label="Меню">&#9776;</button>
 </header>
 
 <div id="menu-ov" class="ov hidden" onclick="if(event.target===this)closeMenu()">
     <div class="menu-box">
-        <button class="close-x" onclick="closeMenu()">✕</button>
+        <button class="close-x" onclick="closeMenu()">&#10005;</button>
         <h2>Разделы</h2>
         <div id="menu-items"></div>
     </div>
@@ -122,20 +123,34 @@
 <script>
     const OWNER = 'mruzimatov09';
     const REPO = 'MR';
-    const BRANCH = 'main';
-
+    let activeBranch = 'main';
     let config = { status: 'running', sections: [] };
     let currentFile = 'home.html';
 
-    // Мгновенное чтение файла напрямую из GitHub API без задержек кэша Pages
     async function fetchLiveFile(path) {
-        const res = await fetch(`https://github.com{OWNER}/${REPO}/contents/${path}?ref=${BRANCH}&t=${Date.now()}`, {
-            headers: { 'Accept': 'application/vnd.github.v3+json' },
-            cache: 'no-store'
-        });
-        if (!res.ok) throw new Error('Not found');
-        const data = await res.json();
-        return decodeURIComponent(escape(atob(data.content.replace(/\s/g, ''))));
+        const branches = activeBranch === 'master' ? ['master', 'main'] : ['main', 'master'];
+
+        for (const br of branches) {
+            try {
+                const url = 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/' + path + '?ref=' + br + '&t=' + Date.now();
+                const res = await fetch(url, {
+                    headers: { 'Accept': 'application/vnd.github.v3+json' },
+                    cache: 'no-store'
+                });
+                if (res.ok) {
+                    activeBranch = br;
+                    const data = await res.json();
+                    const bin = atob(data.content.replace(/\s/g, ''));
+                    const bytes = new Uint8Array(bin.length);
+                    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                    return new TextDecoder('utf-8').decode(bytes);
+                }
+            } catch (e) {}
+        }
+
+        const fallback = await fetch(path + '?t=' + Date.now(), { cache: 'no-store' });
+        if (fallback.ok) return await fallback.text();
+        throw new Error('Not found');
     }
 
     async function init() {
@@ -147,11 +162,11 @@
         }
 
         if (config.status === 'stopped') {
-            document.getElementById('content').innerHTML = `
-                <div class="lab-card stopped-box">
-                    <h1>Сайт временно остановлен</h1>
-                    <p style="margin-top:10px;">Ведутся технические работы в MRuzimatov Digital Lab.</p>
-                </div>`;
+            document.getElementById('content').innerHTML =
+                '<div class="lab-card stopped-box">' +
+                '<h1>Сайт временно остановлен</h1>' +
+                '<p style="margin-top:10px;">Ведутся технические работы в MRuzimatov Digital Lab.</p>' +
+                '</div>';
             return;
         }
 
@@ -165,15 +180,16 @@
         if (currentFile !== 'home.html') {
             const homeBtn = document.createElement('button');
             homeBtn.className = 'm-item';
-            homeBtn.innerHTML = '🏠 Главная страница';
-            homeBtn.onclick = () => { closeMenu(); goHome(); };
+            homeBtn.textContent = 'Главная страница';
+            homeBtn.onclick = function() { closeMenu(); goHome(); };
             list.appendChild(homeBtn);
         }
 
-        (config.sections || []).forEach(sec => {
-            const btn = document.createElement('button');btn.className = 'm-item' + (currentFile === sec.file ? ' on' : '');
+        (config.sections || []).forEach(function(sec) {
+            const btn = document.createElement('button');
+            btn.className = 'm-item' + (currentFile === sec.file ? ' on' : '');
             btn.textContent = sec.title;
-            btn.onclick = () => { closeMenu(); openSection(sec); };
+            btn.onclick = function() { closeMenu(); openSection(sec); };
             list.appendChild(btn);
         });
 
@@ -209,7 +225,7 @@
         try {
             const html = await fetchLiveFile(file);
 
-            if (html.includes('<html') || html.includes('<!DOCTYPE')) {
+            if (html.indexOf('<html') !== -1 || html.indexOf('<!DOCTYPE') !== -1) {
                 content.classList.add('hidden');
                 frame.classList.remove('hidden');
                 frame.srcdoc = html;
@@ -221,7 +237,7 @@
         } catch (e) {
             frame.classList.add('hidden');
             content.classList.remove('hidden');
-            content.innerHTML = `<div class="lab-card"><h1>Страница загружается</h1><p>Загрузите файл через приложение MR Lab Control.</p></div>`;
+            content.innerHTML = '<div class="lab-card"><h1>Страница загружается</h1><p>Загрузите файл через приложение MR Lab Control.</p></div>';
         }
     }
 

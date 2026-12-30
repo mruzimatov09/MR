@@ -145,11 +145,11 @@
 </head>
 <body>
 
-<header>
+<header id="site-header">
     <div class="header-inner">
         <button id="back-btn" class="circle-btn left hidden" onclick="goHome()" aria-label="Назад">&#8592;</button>
         <div id="header-title" class="brand" onclick="goHome()">MRuzimatov</div>
-        <button class="circle-btn" onclick="openMenu()" aria-label="Меню">&#9776;</button>
+        <button id="menu-btn" class="circle-btn" onclick="openMenu()" aria-label="Меню">&#9776;</button>
     </div>
 </header>
 
@@ -172,8 +172,8 @@
     let activeBranch = 'main';
     let config = { status: 'running', sections: [] };
     let currentFile = 'home.html';
+    let isStoppedState = false;
 
-    // Автоматический стиль фона для любых загруженных HTML-страниц
     const UNIFIED_BG_STYLE =
         '<style id="mr-unified-bg">' +
         'html, body {' +
@@ -214,27 +214,54 @@
         throw new Error('Not found');
     }
 
-    async function init() {
+    function renderStoppedScreen() {
+        isStoppedState = true;
+        closeMenu();
+        document.getElementById('menu-btn').classList.add('hidden');
+        document.getElementById('back-btn').classList.add('hidden');
+        document.getElementById('header-title').textContent = 'MRuzimatov';
+        const frame = document.getElementById('app-frame');
+        const content = document.getElementById('content');
+        frame.classList.add('hidden');
+        frame.srcdoc = '';
+        content.classList.remove('hidden');
+        content.innerHTML =
+            '<div class="lab-card stopped-box">' +
+            '<h1>Сайт временно остановлен</h1>' +
+            '<p style="margin-top:10px;">Ведутся технические работы.</p>' +
+            '</div>';
+    }
+
+    async function checkSiteStatus() {
         try {
             const rawCfg = await fetchLiveFile('site_config.json');
             config = JSON.parse(rawCfg);
         } catch (e) {
-            config = { status: 'running', sections: [] };
+            return config.status !== 'stopped';
         }
 
         if (config.status === 'stopped') {
-            document.getElementById('content').innerHTML =
-                '<div class="lab-card stopped-box">' +
-                '<h1>Сайт временно остановлен</h1>' +
-                '<p style="margin-top:10px;">Ведутся технические работы.</p>' +
-                '</div>';
-            return;
+            if (!isStoppedState) renderStoppedScreen();
+            return false;
+        } else if (isStoppedState) {
+            isStoppedState = false;
+            document.getElementById('menu-btn').classList.remove('hidden');
+            await goHome();
         }
+        return true;
+    }
 
-        goHome();
+    async function init() {
+        const running = await checkSiteStatus();
+        if (running) {
+            await goHome();
+        }
+        // Автоматическая фоновая проверка статуса каждые 4 секунды
+        setInterval(checkSiteStatus, 4000);
     }
 
     function openMenu() {
+        if (config.status === 'stopped' || isStoppedState) return;
         const list = document.getElementById('menu-items');
         list.innerHTML = '';
 
@@ -266,6 +293,7 @@
     }
 
     async function goHome() {
+        if (config.status === 'stopped') { renderStoppedScreen(); return; }
         currentFile = 'home.html';
         document.getElementById('back-btn').classList.add('hidden');
         document.getElementById('header-title').textContent = 'MRuzimatov';
@@ -273,6 +301,8 @@
     }
 
     async function openSection(sec) {
+        const running = await checkSiteStatus();
+        if (!running) return;
         currentFile = sec.file;
         document.getElementById('back-btn').classList.remove('hidden');
         document.getElementById('header-title').textContent = sec.title;
@@ -280,16 +310,19 @@
     }
 
     async function renderHtml(file) {
+        const running = await checkSiteStatus();
+        if (!running) return;
+
         const content = document.getElementById('content');
         const frame = document.getElementById('app-frame');
 
         try {
             const html = await fetchLiveFile(file);
+            if (config.status === 'stopped') { renderStoppedScreen(); return; }
 
             if (html.indexOf('<html') !== -1 || html.indexOf('<!DOCTYPE') !== -1) {
                 content.classList.add('hidden');
                 frame.classList.remove('hidden');
-                // Подменяем фон внутри любого загруженного HTML на фирменный изумрудно-чёрный
                 frame.srcdoc = html + UNIFIED_BG_STYLE;
                 frame.onload = function() {
                     try {

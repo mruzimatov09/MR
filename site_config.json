@@ -1,12 +1,6 @@
 {
-  "status": "running",
-  "sections": [
-    {
-      "title": "Посещаемость",
-      "file": "sec_1798584435102.html",
-      "origName": "Посещаемость_Релиз_2.7.html"
-    }
-  ],
-  "updatedAt": 1798589739321,
-  "homeLabel": "home (1).html"
+  "status": "stopped",
+  "updatedAt": 1798618380231,
+  "homeLabel": "home.html",
+  "sections": []
 }

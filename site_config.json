@@ -1,17 +1,6 @@
 {
-  "status": "stopped",
-  "sections": [
-    {
-      "title": "Посещаемость",
-      "file": "sec_1798584435102.html",
-      "origName": "Посещаемость_Релиз_2.7.html"
-    },
-    {
-      "title": "ИГРА 1824",
-      "file": "sec_1798747022969.html",
-      "origName": "1824.html"
-    }
-  ],
-  "updatedAt": 1798747210770,
-  "homeLabel": "home (1).html"
+  "status": "running",
+  "updatedAt": 1798748933347,
+  "homeLabel": "home.html",
+  "sections": []
 }

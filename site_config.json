@@ -1,5 +1,5 @@
 {
-  "status": "stopped",
+  "status": "running",
   "sections": [
     {
       "title": "Посещаемость",
@@ -12,6 +12,6 @@
       "origName": "1824.html"
     }
   ],
-  "updatedAt": 1798749607238,
+  "updatedAt": 1798749614337,
   "homeLabel": "home (1).html"
 }

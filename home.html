@@ -1,61 +1,141 @@
-<div class="card">
-  <h1>Цифровые решения и разработки</h1>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b09">
+<meta name="description" content="MRuzimatov — личное портфолио разработчика.">
+<title>MRuzimatov — Портфолио</title>
+<style>
+:root{
+  --bg:#050a08;--surface:#0d1713;--surface2:#111e19;--line:rgba(154,220,188,.17);
+  --text:#f0f8f3;--muted:#9aafa3;--green:#32e6a0;--green2:#11b981;
+  --glow:rgba(35,226,151,.27);--radius:23px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(ellipse at 76% 7%,rgba(17,145,91,.18),transparent 34rem),
+    radial-gradient(ellipse at 12% 54%,rgba(13,104,68,.13),transparent 30rem),
+    linear-gradient(145deg,#050907,#07100c 55%,#040806);
+  min-height:100vh;overflow-x:hidden;
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(120,180,150,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(120,180,150,.035) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,black,transparent 75%)}
+a{color:inherit;text-decoration:none}
+.page{width:min(1120px,calc(100% - 42px));margin:auto;position:relative}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(160,220,190,.1)}
+.logo{font-size:1.28rem;font-weight:800;letter-spacing:-.06em}
+.logo b{color:var(--green)}
+.menu-btn{width:48px;height:48px;border-radius:16px;border:1px solid rgba(99,228,166,.25);background:linear-gradient(145deg,rgba(26,54,42,.95),rgba(8,20,14,.9));box-shadow:inset 1px 1px 1px rgba(255,255,255,.08),0 0 25px rgba(25,210,133,.08);display:grid;place-items:center;color:var(--green);cursor:pointer}
+.menu-btn svg{width:22px;height:22px}
+.hero{padding:82px 0 50px;position:relative}
+.kicker{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid rgba(61,225,153,.28);border-radius:999px;background:rgba(19,54,38,.3);color:#83efbd;font-size:.73rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase;box-shadow:0 0 22px rgba(32,220,142,.07)}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+h1{font-size:clamp(3rem,8vw,6.8rem);line-height:.98;letter-spacing:-.075em;margin:28px 0 0;font-weight:850;max-width:980px}
+h1 .shine{color:var(--green);text-shadow:0 0 34px rgba(49,230,160,.23)}
+.hero-text{max-width:720px;color:#b1c2b8;font-size:clamp(1rem,2vw,1.2rem);line-height:1.8;margin:27px 0 0}
+.rule{height:1px;margin-top:55px;background:linear-gradient(90deg,transparent,rgba(62,231,157,.65),transparent);position:relative}
+.rule:after{content:"";position:absolute;left:34%;top:-2px;width:70px;height:5px;border-radius:50%;background:#56f4b0;filter:blur(7px)}
+.content{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 18px}
+.glass{
+  position:relative;border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(145deg,rgba(20,37,29,.88),rgba(8,18,13,.9));
+  box-shadow:inset 1px 1px 1px rgba(255,255,255,.075),inset -1px -1px 1px rgba(0,0,0,.4),0 20px 55px rgba(0,0,0,.28),0 0 26px rgba(24,193,119,.035);
+  overflow:hidden;
+}
+.glass:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.055),transparent 25%,transparent 72%,rgba(42,223,145,.035))}
+.panel{padding:27px}
+.label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#91a99b;font-weight:800;margin:0 0 20px}
+.about p{font-size:1rem;line-height:1.85;color:#c0cec5;margin:0}
+.about p+p{margin-top:13px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.tile{min-height:103px;padding:16px;border-radius:16px;border:1px solid rgba(147,204,171,.13);background:linear-gradient(145deg,rgba(23,43,33,.88),rgba(8,18,13,.9));box-shadow:inset 1px 1px rgba(255,255,255,.045),0 8px 20px rgba(0,0,0,.13)}
+.tile svg{width:21px;height:21px;color:var(--green);filter:drop-shadow(0 0 7px rgba(50,230,160,.4));margin-bottom:11px}
+.tile strong{display:block;font-size:.88rem;line-height:1.35;font-weight:680}
+.bottom{padding:25px 27px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;margin-bottom:62px}
+.bottom p{margin:0;color:#b9c9bf;line-height:1.75;max-width:760px}
+.bottom .label{margin-bottom:10px}
+.mark{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;color:var(--green);border:1px solid rgba(60,225,151,.25);background:linear-gradient(145deg,rgba(34,75,52,.8),rgba(8,23,15,.9));box-shadow:0 0 28px rgba(35,220,140,.12),inset 1px 1px rgba(255,255,255,.1)}
+.mark svg{width:26px;height:26px}
+footer{border-top:1px solid rgba(160,220,190,.12);padding:24px 0 32px;display:flex;align-items:center;justify-content:space-between;color:#80958a;font-size:.83rem}
+.social{display:flex;gap:9px}
+.social a{padding:8px 13px;border:1px solid rgba(150,205,174,.16);border-radius:11px;background:rgba(255,255,255,.025);color:#c3d2c8}
+.social a:hover{border-color:rgba(50,230,160,.45);color:var(--green)}
+/* Standalone navigation panel */
+.overlay{position:fixed;inset:0;z-index:5;background:rgba(0,0,0,.66);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:.22s}
+.overlay.open{opacity:1;visibility:visible}
+.drawer{position:absolute;right:18px;top:18px;width:min(410px,calc(100% - 36px));padding:25px;border:1px solid rgba(133,211,167,.22);border-radius:27px;background:linear-gradient(145deg,rgba(17,37,27,.98),rgba(7,19,13,.98));box-shadow:0 24px 80px rgba(0,0,0,.6),0 0 35px rgba(29,208,129,.1);transform:translateY(-10px) scale(.98);transition:.22s}
+.overlay.open .drawer{transform:translateY(0) scale(1)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.drawer-title{font-family:Georgia,serif;font-size:1.7rem}
+.close{width:46px;height:46px;border:0;border-radius:50%;background:linear-gradient(145deg,#45edaa,#10b77d);color:#052015;font-size:1.8rem;cursor:pointer;box-shadow:0 0 25px rgba(43,230,153,.3)}
+.navitem{display:block;padding:15px 17px;margin-top:9px;border-radius:16px;border:1px solid rgba(144,205,169,.14);background:rgba(0,0,0,.18);color:#e4f0e8;font-weight:650}
+.navitem:hover{border-color:rgba(57,230,155,.45);background:rgba(39,180,111,.09)}
+@media(max-width:760px){.page{width:calc(100% - 34px)}header{height:70px}.hero{padding:62px 0 38px}.content{grid-template-columns:1fr;gap:13px}.panel{padding:23px}.bottom{padding:23px;margin-bottom:45px}.rule{margin-top:42px}}
+@media(max-width:390px){.tiles{gap:8px}.tile{padding:13px;min-height:95px}.tile strong{font-size:.82rem}h1{font-size:clamp(2.7rem,13vw,3.4rem)}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <a class="logo" href="home.html">MRuzimatov<b>.</b></a>
+    <button class="menu-btn" id="openMenu" aria-label="Открыть меню" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </header>
 
-  <div class="lab-quote">
-    &gt; Разработка. Технологии. Практические решения.
-  </div>
+  <main>
+    <section class="hero">
+      <div class="kicker"><i></i> Личное портфолио</div>
+      <h1>Разработка.<br><span class="shine">Технологии.</span><br>Практические решения.</h1>
+      <p class="hero-text">MRuzimatov — личное портфолио независимого разработчика. Здесь можно познакомиться с моей деятельностью, интересами и подходом к созданию цифровых продуктов.</p>
+      <div class="rule"></div>
+    </section>
 
-  <p>
-    MRuzimatov — независимый проект, объединяющий разработку программного обеспечения, веб-приложений и цифровых инструментов.
-  </p>
+    <section class="content">
+      <article class="glass panel about">
+        <h2 class="label">Обо мне</h2>
+        <p>Занимаюсь программированием, созданием приложений и веб-решений. Использую современные инструменты разработки, включая технологии искусственного интеллекта.</p>
+        <p>Интересуюсь автоматизацией, информационной безопасностью и тем, как технологии помогают превращать идеи в работающие продукты.</p>
+      </article>
+      <article class="glass panel">
+        <h2 class="label">Деятельность и интересы</h2>
+        <div class="tiles">
+          <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></svg><strong>Программирование</strong></div>
+          <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 18h6"/></svg><strong>Android-разработка</strong></div>
+          <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10Z"/></svg><strong>Веб-разработка</strong></div>
+          <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3a7 7 0 0 0-4 12.75V19h8v-3.25A7 7 0 0 0 12 3Z"/><path d="M9 22h6M9 16h6"/></svg><strong>ИИ и автоматизация</strong></div>
+        </div>
+      </article>
+    </section>
 
-  <p>
-    Здесь представлены мои разработки в области
-    информационных технологий, программирования
-    и цифровых решений.
-  </p>
-
-  <h2 style="margin-top:18px;color:var(--ac)">
-    Направления деятельности
-  </h2>
-
-  <ul class="lab-list">
-    <li><strong>Разработка ПО</strong> — создание приложений и программных инструментов.</li>
-    <li><strong>Веб-разработка</strong> — проектирование и создание сайтов и веб-интерфейсов.</li>
-    <li><strong>Android</strong> — разработка мобильных приложений.</li>
-    <li><strong>Искусственный интеллект</strong> — применение ИИ для автоматизации и разработки.</li>
-    <li><strong>Информационные технологии</strong> — изучение, тестирование и практическое применение новых решений.</li>
-  </ul>
-
-  
-
-  <h2 style="margin-top:18px;color:var(--ac)">
-    Принцип работы
-  </h2>
-
-  <p>
-    Каждый проект проходит путь от идеи и проектирования
-    до реализации, тестирования и дальнейшего развития.
-    Основной приоритет — функциональность, надёжность
-    и удобство использования.
-  </p>
-
-
-  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
-    <a class="btn"
-       href="https://t.me/MRuzimatov"
-       target="_blank"
-       rel="noopener noreferrer"
-       style="text-decoration:none">
-       Telegram
-    </a>
-
-    <a class="btn"
-       href="https://max.ru/u/f9LHodD0cOKm2FeQT02fHBm40FcAk5QYgfCAU8ZxRuAnLPFDYNp9OLyLl28"
-       target="_blank"
-       rel="noopener noreferrer"
-       style="text-decoration:none">
-       MAX
-    </a>
-  </div>
+    <section class="glass bottom">
+      <div><h2 class="label">О портфолио</h2><p>В разделах сайта представлены отдельные проекты и разработки. На их страницах можно подробнее ознакомиться с назначением, возможностями, реализацией и результатами каждой работы.</p></div>
+      <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 6h16M8 10h8M8 14h6"/></svg></div>
+    </section>
+  </main>
+  <footer>
+    <span>© 2027 MRuzimatov</span>
+    <nav class="social"><a href="#" aria-label="Telegram">Telegram</a><a href="#" aria-label="MAX">MAX</a></nav>
+  </footer>
 </div>
+
+<div class="overlay" id="overlay" aria-hidden="true">
+  <aside class="drawer" role="dialog" aria-modal="true" aria-label="Разделы сайта">
+    <div class="drawer-head"><span class="drawer-title">Разделы сайта</span><button class="close" id="closeMenu" aria-label="Закрыть">×</button></div>
+    <a class="navitem" href="home.html">Главная страница</a>
+    <a class="navitem" href="Посещаемость.html">Посещаемость</a>
+  </aside>
+</div>
+<script>
+const overlay=document.getElementById('overlay'),openBtn=document.getElementById('openMenu'),closeBtn=document.getElementById('closeMenu');
+function openMenu(){overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');openBtn.setAttribute('aria-expanded','true')}
+function closeMenu(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');openBtn.setAttribute('aria-expanded','false')}
+openBtn.addEventListener('click',openMenu);closeBtn.addEventListener('click',closeMenu);
+overlay.addEventListener('click',e=>{if(e.target===overlay)closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+</script>
+</body>
+</html>
